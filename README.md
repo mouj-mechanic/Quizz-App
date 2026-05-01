@@ -1,83 +1,108 @@
-# Python Quiz App
+# Flask Web Quiz App (Beginner Friendly)
 
-A small **terminal quiz** that reads questions from a JSON file, asks you one at a time, checks your answers (A/B/C/D), and shows your score at the end.
-
-## What this app does
-
-- Loads quiz data from `questions.json`
-- Shows a welcome message and each question with four options
-- Validates your input until you enter A, B, C, or D (lowercase is OK)
-- Gives feedback after every question
-- At the end, shows how many you got right, your percentage, and a short message based on your score
+This project is a **simple web quiz app** built with **Python + Flask**. It loads questions from `questions.json`, shows **one question at a time** in your browser, tracks your score using **Flask sessions**, and displays your **final score + percentage + message** at the end.
 
 ## Project structure
 
 ```
 quiz_app/
-├── main.py           # Program logic: load JSON, loop, score, results
-├── questions.json    # Quiz content (questions, options, correct letters)
-└── README.md         # This file
+├── app.py
+├── main.py              # (optional) older terminal version
+├── questions.json
+├── requirements.txt
+├── README.md
+│
+├── templates/
+│   ├── index.html
+│   ├── quiz.html
+│   └── result.html
+│
+└── static/
+    └── style.css
 ```
 
-## How to run the app
+## How to run the web app (Windows)
 
-1. Install **Python 3** if you do not have it: https://www.python.org/downloads/
+1. Open a terminal in the `quiz_app` folder.
+2. Install dependencies:
 
-2. Open a terminal in the `quiz_app` folder.
+```bash
+py -m pip install -r requirements.txt
+```
 
-3. Run:
+3. Start the server:
 
-   ```bash
-   python main.py
-   ```
+```bash
+py app.py
+```
 
-   On some systems the command is `python3`:
+4. Open your browser:
 
-   ```bash
-   python3 main.py
-   ```
+`http://127.0.0.1:5000`
 
-## How to add new questions
+## How to add questions
 
-Edit `questions.json` in a text editor. Keep valid JSON rules:
-
-- The file is one **array** `[ ... ]` of objects.
-- Each object has:
-  - `"question"`: the question text (a string)
-  - `"options"`: an object with keys `"A"`, `"B"`, `"C"`, `"D"` and string values
-  - `"answer"`: the correct letter only, e.g. `"A"`, `"B"`, `"C"`, or `"D"`
-
-Example:
+Edit `questions.json`. It must be a JSON list (array) of objects like this:
 
 ```json
-{
-  "question": "What is 10 divided by 2?",
-  "options": {
-    "A": "3",
-    "B": "5",
-    "C": "6",
-    "D": "20"
-  },
-  "answer": "B"
-}
+[
+  {
+    "question": "What is the capital of France?",
+    "options": {
+      "A": "Berlin",
+      "B": "Madrid",
+      "C": "Paris",
+      "D": "Rome"
+    },
+    "answer": "C"
+  }
+]
 ```
 
-Add a comma after the previous question block if you add another object. The last item in the array must **not** have a trailing comma.
+Rules:
+- Each question must have `"question"`, `"options"` (A/B/C/D), and `"answer"` (A/B/C/D).
+- Make sure the JSON is valid (commas and quotes matter).
 
-Tip: validate JSON using an online “JSON validator” if something breaks.
+## How the Flask app works (step by step)
+
+1. **`/` (home)**  
+   Shows a welcome page with a **Start Quiz** button.
+
+2. **`/start`**  
+   Resets session values:
+   - `session["current_index"] = 0`
+   - `session["score"] = 0`  
+   Then redirects to `/quiz`.
+
+3. **`/quiz`**  
+   Loads questions from `questions.json` and displays the current question based on:
+   - `session["current_index"]`  
+   The page shows radio buttons for the multiple-choice options.
+
+4. **`/answer` (POST)**  
+   Reads the selected option from the form, checks if it matches the `"answer"`, updates:
+   - `session["score"]`
+   - `session["current_index"]`  
+   Then redirects to the next question or to `/result`.
+
+5. **`/result`**  
+   Calculates percentage with:
+   - `calculate_percentage(score, total)`  
+   Gets the final message with:
+   - `get_final_message(percentage)`  
+   Displays total questions, correct answers, percentage, and the message.
+
+## Error handling included
+
+The app shows a clear message if:
+- `questions.json` is **missing**
+- `questions.json` is **empty**
+- `questions.json` has **invalid JSON**
 
 ## What this project teaches
 
-| Topic | Where it appears |
-|--------|------------------|
-| **Loading JSON** | `json.load()` in `load_questions()` |
-| **Files and paths** | `Path`, `open()`, `encoding="utf-8"` |
-| **Loops** | `for` over questions with `enumerate()` |
-| **Input validation** | `get_user_choice()` `while` loop |
-| **Functions** | Splitting the program into small, named pieces |
-| **Error handling** | Missing file, bad JSON, empty quiz |
-| **Math** | Percentage: `(correct / total) * 100` |
+- **Flask basics**: routes, templates, forms
+- **Sessions**: storing `score` and `current_index`
+- **JSON files**: loading questions from `questions.json`
+- **Web app flow**: start → quiz → answer → result
 
-## Requirements
-
-- Python 3 only — **no extra packages** (uses the standard library).

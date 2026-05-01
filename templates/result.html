@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1 class="title">Quiz Result</h1>
+
+        {% if error_message %}
+          <div class="alert">
+            <strong>Quiz error:</strong> {{ error_message }}
+          </div>
+          <a class="button primary" href="{{ url_for('index') }}">Back to Home</a>
+        {% else %}
+          <div class="result-grid">
+            <div class="result-item">
+              <div class="result-label">Total questions</div>
+              <div class="result-value">{{ total_questions }}</div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Correct answers</div>
+              <div class="result-value">{{ score }}</div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Percentage</div>
+              <div class="result-value">{{ "%.1f"|format(percentage) }}%</div>
+            </div>
+          </div>
+
+          <p class="final-message">{{ message }}</p>
+
+          <div class="actions">
+            <a class="button primary" href="{{ url_for('start') }}">Restart Quiz</a>
+            <a class="button" href="{{ url_for('index') }}">Home</a>
+          </div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
+

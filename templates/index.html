@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flask Quiz App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1 class="title">Flask Quiz App</h1>
+        <p class="subtitle">
+          Answer multiple-choice questions in your browser. Your score is tracked during the quiz.
+        </p>
+
+        <a class="button primary" href="{{ url_for('start') }}">Start Quiz</a>
+
+        <p class="hint">
+          Questions are loaded from <code>questions.json</code>.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
+

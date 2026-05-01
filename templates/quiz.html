@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz - Question {{ question_number }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <div class="topbar">
+          <div class="progress">
+            Question <strong>{{ question_number }}</strong> of <strong>{{ total_questions }}</strong>
+          </div>
+          <div class="score">
+            Score: <strong>{{ score }}</strong>
+          </div>
+        </div>
+
+        <h2 class="question">{{ question_text }}</h2>
+
+        {% if error_message %}
+          <div class="alert">{{ error_message }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('answer') }}" class="form">
+          <fieldset class="options">
+            <legend class="sr-only">Choose an answer</legend>
+
+            {% for letter, text in options.items() %}
+              <label class="option">
+                <input type="radio" name="choice" value="{{ letter }}" required />
+                <span class="option-letter">{{ letter }}</span>
+                <span class="option-text">{{ text }}</span>
+              </label>
+            {% endfor %}
+          </fieldset>
+
+          <button class="button primary" type="submit">Next</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
+
